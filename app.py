@@ -45,7 +45,10 @@ def T(ar, en):
     return ar if AR else en
 
 # ---------- DESIGN ----------
-
+bg = "#101827" if DARK else "#F0F7FF"
+panel = "#1B2940" if DARK else "#FFFFFF"
+fg = "#F8FAFC" if DARK else "#183153"
+accent = "#60A5FA" if DARK else "#1976D2"
 bg = "#10131C" if DARK else "#F5F6FA"
 panel = "#202635" if DARK else "#FFFFFF"
 fg = "#FFFFFF" if DARK else "#202536"
