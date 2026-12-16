@@ -44,37 +44,166 @@ DARK = st.session_state.theme == "Dark"
 def T(ar, en):
     return ar if AR else en
 
+
 # ---------- DESIGN ----------
 
-bg = "#101827" if DARK else "#F0F7FF"
-panel = "#1B2940" if DARK else "#FFFFFF"
-fg = "#F8FAFC" if DARK else "#183153"
-accent = "#60A5FA" if DARK else "#1976D2"
+bg = "#F7F5FF" if not DARK else "#101827"
+panel = "#FFFFFF" if not DARK else "#1B2940"
+fg = "#29264A" if not DARK else "#F8FAFC"
 
 st.markdown(f"""
 <style>
+
+/* Main background */
 .stApp {{
-    background-color: {bg};
+    background: {bg};
     color: {fg};
 }}
+
+/* Sidebar */
 section[data-testid="stSidebar"] {{
-    background-color: {panel};
+    background: linear-gradient(180deg, #30246B, #5141A5);
 }}
+
+section[data-testid="stSidebar"] * {{
+    color: white !important;
+}}
+
+/* Main headings */
+h1 {{
+    color: #7654D6 !important;
+    font-weight: 900 !important;
+}}
+
+h2, h3 {{
+    color: {fg} !important;
+    font-weight: 800 !important;
+}}
+
+/* Metric cards */
 div[data-testid="stMetric"] {{
-    background-color: {panel};
-    padding: 18px;
-    border-radius: 14px;
-    border: 1px solid #8883;
+    background: {panel};
+    padding: 22px;
+    border-radius: 20px;
+    border: 1px solid #B9A5F5;
+    box-shadow: 0 5px 18px #6B55A51A;
 }}
-h1, h2, h3, p, label {{
-    color: {fg};
+
+/* Metric values */
+div[data-testid="stMetricValue"] {{
+    color: #7654D6;
+    font-weight: 900;
 }}
+
+/* Buttons */
 .stButton button {{
-    border-radius: 10px;
-    font-weight: 600;
+    background: linear-gradient(90deg, #7654D6, #477BEB);
+    color: white;
+    border: none;
+    border-radius: 13px;
+    padding: 10px 22px;
+    font-weight: 800;
+    transition: 0.3s;
 }}
+
+.stButton button:hover {{
+    background: linear-gradient(90deg, #E45CA8, #7654D6);
+    color: white;
+    border: none;
+    transform: translateY(-2px);
+}}
+
+/* Inputs */
+.stTextInput input,
+.stNumberInput input,
+.stDateInput input,
+.stSelectbox div[data-baseweb="select"] {{
+    border-radius: 12px;
+}}
+
+/* Form containers */
+div[data-testid="stForm"] {{
+    background: {panel};
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid #B9A5F555;
+}}
+
+/* Data tables */
+div[data-testid="stDataFrame"] {{
+    border-radius: 15px;
+    overflow: hidden;
+}}
+
+/* Alerts */
+div[data-testid="stAlert"] {{
+    border-radius: 14px;
+}}
+
+/* Dividers */
+hr {{
+    border-color: #B9A5F555;
+}}
+
 </style>
 """, unsafe_allow_html=True)
+
+# ---------- DATABASE ----------
+
+def connect():
+    return sqlite3.connect("smart_accountant.db")
+
+def setup():
+    with connect() as con:
+        con.execute("""
+        CREATE TABLE IF NOT EXISTS products(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            code TEXT UNIQUE,
+            buy REAL NOT NULL,
+            sell REAL NOT NULL,
+            stock INTEGER NOT NULL,
+            minimum INTEGER NOT NULL
+        )
+        """)
+
+        con.execute("""
+        CREATE TABLE IF NOT EXISTS transactions(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            kind TEXT NOT NULL,
+            party TEXT,
+            description TEXT,
+            total REAL NOT NULL,
+            paid REAL NOT NULL,
+            day TEXT NOT NULL
+        )
+        """)
+
+        con.execute("""
+        CREATE TABLE IF NOT EXISTS sale_items(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            transaction_id INTEGER,
+            product_id INTEGER,
+            quantity INTEGER,
+            price REAL,
+            cost REAL
+        )
+        """)
+
+setup()
+
+def read(sql, params=()):
+    with connect() as con:
+        return pd.read_sql_query(sql, con, params=params)
+
+def scalar(sql):
+    with connect() as con:
+        result = con.execute(sql).fetchone()
+        return result[0] or 0
+
+def money(x):
+    return f"{float(x):,.2f} EGP"
+    
 
 # ---------- DATABASE ----------
 
