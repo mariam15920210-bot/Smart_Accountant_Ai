@@ -87,27 +87,36 @@ h1, h2, h3 {{
     font-weight: 900 !important;
 }}
 
-/* Dashboard Cards */
-div[data-testid="stMetric"] {{
-    background: {panel};
-    padding: 24px 20px;
-    border-radius: 20px;
-    border: 1px solid #BBA7EF;
-    box-shadow: 0 6px 20px #5941A91A;
-    min-height: 125px;
-}}
 
-div[data-testid="stMetricLabel"] {{
-    color: {fg} !important;
+/* Dashboard Cards */
+div[data-testid="stMetric"] {
+    background: #FFFFFF !important;
+    padding: 25px 22px !important;
+    border-radius: 22px !important;
+    border: 1px solid #E9E1FA !important;
+    box-shadow: 0 5px 18px rgba(110, 85, 170, 0.09) !important;
+    min-height: 135px !important;
+}
+
+/* Card Labels */
+div[data-testid="stMetricLabel"] {
+    color: #76658F !important;
     font-size: 17px !important;
     font-weight: 800 !important;
-}}
+}
 
-div[data-testid="stMetricValue"] {{
-    color: #7654D6 !important;
-    font-size: 27px !important;
+/* Card Numbers */
+div[data-testid="stMetricValue"] {
+    color: #7654C8 !important;
+    font-size: 30px !important;
     font-weight: 900 !important;
-}}
+}
+
+/* Card Icons and Text */
+div[data-testid="stMetric"] label {
+    color: #76658F !important;
+}
+
 
 /* Buttons */
 .stButton button,
