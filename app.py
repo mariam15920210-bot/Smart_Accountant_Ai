@@ -140,17 +140,47 @@ div[data-testid="stForm"] {{
     border: 1px solid #BBA7EF;
 }}
 
-/* Alerts */
+/* Unified Alert Cards */
 div[data-testid="stAlert"] {{
-    background: #EEE8FF !important;
-    border: 1px solid #BBA7EF !important;
-    border-radius: 15px !important;
+    background: #F1EAFF !important;
+    border: 1px solid #CBB9F2 !important;
+    border-radius: 18px !important;
+    padding: 16px 20px !important;
+    box-shadow: 0 4px 14px rgba(110, 85, 170, 0.08) !important;
 }}
 
 div[data-testid="stAlert"] p,
 div[data-testid="stAlert"] span {{
-    color: #30205F !important;
+    color: #493477 !important;
+    font-weight: 800 !important;
+}}
+
+div[data-testid="stAlert"] svg {{
+    color: #7654C8 !important;
+    fill: #7654C8 !important;
+}}
+
+/* Date Input */
+div[data-testid="stDateInput"] input {{
+    background: {panel} !important;
+    color: {fg} !important;
+    border: 1px solid #BBA7EF !important;
+    border-radius: 12px !important;
     font-weight: 700 !important;
+}}
+
+/* Calendar Navigation Arrows */
+button[aria-label*="Previous month"],
+button[aria-label*="Next month"] {{
+    background: #EDE5FF !important;
+    color: #7654C8 !important;
+    border-radius: 10px !important;
+}}
+
+button[aria-label*="Previous month"] svg,
+button[aria-label*="Next month"] svg {{
+    color: #7654C8 !important;
+    fill: #7654C8 !important;
 }}
 
 /* Tables */
