@@ -49,19 +49,22 @@ def T(ar, en):
 
 # ---------- DESIGN ----------
 
-bg = "#F7F5FF" if not DARK else "#101827"
-panel = "#FFFFFF" if not DARK else "#1B2940"
-fg = "#111111" if not DARK else "#FFFFFF"
+# ---------- DESIGN ----------
+
+bg = "#F5F1FF" if not DARK else "#17152B"
+panel = "#FFFFFF" if not DARK else "#24213D"
+fg = "#30264D" if not DARK else "#F5F1FF"
 
 st.markdown(f"""
 <style>
 
-/* Main page */
+/* Main Background */
 .stApp {{
     background: {bg};
     color: {fg};
 }}
 
+/* Text */
 .stApp p,
 .stApp label,
 .stApp span,
@@ -71,11 +74,11 @@ st.markdown(f"""
 
 /* Sidebar */
 section[data-testid="stSidebar"] {{
-    background: linear-gradient(180deg,#30246B,#5141A5);
+    background: linear-gradient(180deg,#30205F,#6246A8,#477BEB);
 }}
 
 section[data-testid="stSidebar"] * {{
-    color: white !important;
+    color: #FFFFFF !important;
 }}
 
 /* Headings */
@@ -84,64 +87,99 @@ h1, h2, h3 {{
     font-weight: 900 !important;
 }}
 
-/* Metric cards */
+/* Dashboard Cards */
 div[data-testid="stMetric"] {{
     background: {panel};
-    padding: 22px;
+    padding: 24px 20px;
     border-radius: 20px;
-    border: 1px solid #B9A5F5;
-    box-shadow: 0 5px 18px #6B55A51A;
+    border: 1px solid #BBA7EF;
+    box-shadow: 0 6px 20px #5941A91A;
+    min-height: 125px;
 }}
 
 div[data-testid="stMetricLabel"] {{
     color: {fg} !important;
-    font-size: 18px !important;
+    font-size: 17px !important;
     font-weight: 800 !important;
 }}
 
 div[data-testid="stMetricValue"] {{
-    color: {fg} !important;
+    color: #7654D6 !important;
     font-size: 27px !important;
     font-weight: 900 !important;
 }}
 
 /* Buttons */
-.stButton button {{
-    background: linear-gradient(90deg,#7654D6,#477BEB);
+.stButton button,
+.stFormSubmitButton button {{
+    background: linear-gradient(100deg,#7654D6,#477BEB) !important;
     color: white !important;
-    border-radius: 13px;
-    font-weight: 800;
-    border: none;
+    border: none !important;
+    border-radius: 13px !important;
+    font-weight: 800 !important;
+    padding: 10px 18px !important;
 }}
 
 /* Inputs */
 .stTextInput input,
 .stNumberInput input,
-.stDateInput input {{
-    border-radius: 12px;
-    color: #111111 !important;
+.stDateInput input,
+.stSelectbox div[data-baseweb="select"] {{
+    background: {panel} !important;
+    color: {fg} !important;
+    border: 1px solid #BBA7EF !important;
+    border-radius: 12px !important;
 }}
 
 /* Forms */
 div[data-testid="stForm"] {{
     background: {panel};
-    padding: 20px;
-    border-radius: 18px;
-    border: 1px solid #B9A5F555;
+    padding: 22px;
+    border-radius: 20px;
+    border: 1px solid #BBA7EF;
+}}
+
+/* Alerts */
+div[data-testid="stAlert"] {{
+    background: #EEE8FF !important;
+    border: 1px solid #BBA7EF !important;
+    border-radius: 15px !important;
+}}
+
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span {{
+    color: #30205F !important;
+    font-weight: 700 !important;
 }}
 
 /* Tables */
 div[data-testid="stDataFrame"] {{
+    background: {panel};
+    border: 1px solid #BBA7EF;
     border-radius: 15px;
     overflow: hidden;
 }}
 
+/* Download Button */
+.stDownloadButton button {{
+    background: linear-gradient(100deg,#20A6A1,#477BEB) !important;
+    color: white !important;
+    border-radius: 12px !important;
+}}
+
+/* Links */
+a {{
+    color: #7654D6 !important;
+}}
+
+/* Dividers */
 hr {{
-    border-color: #B9A5F555;
+    border-color: #CFC2EE !important;
 }}
 
 </style>
 """, unsafe_allow_html=True)
+
 
 
 # ---------- DATABASE ----------
@@ -357,35 +395,7 @@ if page == pages[0]:
     # Dashboard cards
 
 
-    st.markdown(f"""
-    <style>
-    div[data-testid="stMetric"] {{
-        background: {panel};
-        padding: 24px 20px;
-        border-radius: 20px;
-        border: 1px solid #B9A5F5;
-        box-shadow: 0 5px 18px #5941A915;
-        min-height: 130px;
-        transition: 0.3s ease;
-    }}
-
-    div[data-testid="stMetricLabel"] {{
-        color: {fg} !important;
-        font-size: 19px !important;
-        font-weight: 900 !important;
-    }}
-
-    div[data-testid="stMetricValue"] {{
-        color: {fg} !important;
-        font-size: 28px !important;
-        font-weight: 900 !important;
-    }}
-
-    div[data-testid="stMetricDelta"] {{
-        font-weight: 800 !important;
-    }}
-    </style>
-    """, unsafe_allow_html=True)
+    
 
 
 
