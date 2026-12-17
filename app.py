@@ -340,7 +340,7 @@ if page == pages[0]:
     SELECT COUNT(*) FROM products
     WHERE stock<=minimum
     """)
-        st.markdown("### 📊 " + T("الملخص المالي", "Financial Overview"))
+    st.markdown("### 📊 " + T("الملخص المالي", "Financial Overview"))
 
     c1, c2, c3 = st.columns(3)
 
