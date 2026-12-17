@@ -47,37 +47,41 @@ def T(ar, en):
 
 # ---------- DESIGN ----------
 
+# ---------- DESIGN ----------
+
 bg = "#F7F5FF" if not DARK else "#101827"
 panel = "#FFFFFF" if not DARK else "#1B2940"
-fg = "#29264A" if not DARK else "#F8FAFC"
+fg = "#111111" if not DARK else "#FFFFFF"
 
 st.markdown(f"""
 <style>
 
-/* Main background */
+/* Main page */
 .stApp {{
     background: {bg};
     color: {fg};
 }}
 
+.stApp p,
+.stApp label,
+.stApp span,
+.stApp li {{
+    color: {fg};
+}}
+
 /* Sidebar */
 section[data-testid="stSidebar"] {{
-    background: linear-gradient(180deg, #30246B, #5141A5);
+    background: linear-gradient(180deg,#30246B,#5141A5);
 }}
 
 section[data-testid="stSidebar"] * {{
     color: white !important;
 }}
 
-/* Main headings */
-h1 {{
-    color: #7654D6 !important;
-    font-weight: 900 !important;
-}}
-
-h2, h3 {{
+/* Headings */
+h1, h2, h3 {{
     color: {fg} !important;
-    font-weight: 800 !important;
+    font-weight: 900 !important;
 }}
 
 /* Metric cards */
@@ -89,39 +93,36 @@ div[data-testid="stMetric"] {{
     box-shadow: 0 5px 18px #6B55A51A;
 }}
 
-/* Metric values */
+div[data-testid="stMetricLabel"] {{
+    color: {fg} !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+}}
+
 div[data-testid="stMetricValue"] {{
-    color: #7654D6;
-    font-weight: 900;
+    color: {fg} !important;
+    font-size: 27px !important;
+    font-weight: 900 !important;
 }}
 
 /* Buttons */
 .stButton button {{
-    background: linear-gradient(90deg, #7654D6, #477BEB);
-    color: white;
-    border: none;
+    background: linear-gradient(90deg,#7654D6,#477BEB);
+    color: white !important;
     border-radius: 13px;
-    padding: 10px 22px;
     font-weight: 800;
-    transition: 0.3s;
-}}
-
-.stButton button:hover {{
-    background: linear-gradient(90deg, #E45CA8, #7654D6);
-    color: white;
     border: none;
-    transform: translateY(-2px);
 }}
 
 /* Inputs */
 .stTextInput input,
 .stNumberInput input,
-.stDateInput input,
-.stSelectbox div[data-baseweb="select"] {{
+.stDateInput input {{
     border-radius: 12px;
+    color: #111111 !important;
 }}
 
-/* Form containers */
+/* Forms */
 div[data-testid="stForm"] {{
     background: {panel};
     padding: 20px;
@@ -129,24 +130,19 @@ div[data-testid="stForm"] {{
     border: 1px solid #B9A5F555;
 }}
 
-/* Data tables */
+/* Tables */
 div[data-testid="stDataFrame"] {{
     border-radius: 15px;
     overflow: hidden;
 }}
 
-/* Alerts */
-div[data-testid="stAlert"] {{
-    border-radius: 14px;
-}}
-
-/* Dividers */
 hr {{
     border-color: #B9A5F555;
 }}
 
 </style>
 """, unsafe_allow_html=True)
+
 
 # ---------- DATABASE ----------
 
@@ -346,69 +342,35 @@ if page == pages[0]:
     """)
 
     # Dashboard cards
-    st.markdown("""
-    <style>
-    div[data-testid="stMetric"] {
-        background: white;
-        padding: 22px 18px;
-        border-radius: 20px;
-        border: 1px solid #E9E2FA;
-        box-shadow: 0 5px 18px #5941A915;
-        min-height: 125px;
-    }
+    
+# Dashboard cards
+st.markdown(f"""
+<style>
+div[data-testid="stMetric"] {{
+    background: {panel};
+    padding: 24px 20px;
+    border-radius: 20px;
+    border: 1px solid #B9A5F5;
+    box-shadow: 0 5px 18px #5941A915;
+    min-height: 130px;
+}}
 
-    div[data-testid="stMetricLabel"] {
-        color: #665B82 !important;
-        font-size: 16px !important;
-        font-weight: 700 !important;
-    }
+div[data-testid="stMetricLabel"] {{
+    color: {fg} !important;
+    font-size: 19px !important;
+    font-weight: 900 !important;
+}}
 
-    div[data-testid="stMetricValue"] {
-        color: #5941A9 !important;
-        font-size: 25px !important;
-        font-weight: 900 !important;
-    }
+div[data-testid="stMetricValue"] {{
+    color: {fg} !important;
+    font-size: 28px !important;
+    font-weight: 900 !important;
+}}
 
-    </style>
-    """, unsafe_allow_html=True)
+</style>
+""", unsafe_allow_html=True)
 
-    st.markdown("### 📊 " + T("الملخص المالي", "Financial Overview"))
 
-    c1, c2, c3 = st.columns(3)
-
-    c1.metric(
-        "💰 " + T("إجمالي المبيعات", "Total Sales"),
-        money(sales)
-    )
-
-    c2.metric(
-        "🛒 " + T("إجمالي المشتريات", "Purchases"),
-        money(purchases)
-    )
-
-    c3.metric(
-        "📦 " + T("عدد المنتجات", "Products"),
-        int(products_count)
-    )
-
-    c4, c5, c6 = st.columns(3)
-
-    c4.metric(
-        "📈 " + T("مجمل الربح", "Gross Profit"),
-        money(gross)
-    )
-
-    c5.metric(
-        "💸 " + T("المصروفات", "Expenses"),
-        money(expenses)
-    )
-
-    c6.metric(
-        "🤝 " + T("الديون المتبقية", "Outstanding Debts"),
-        money(debts)
-    )
-
-    st.divider()
 
     # Sales chart
     st.markdown("### 📈 " + T("تحليل المبيعات", "Sales Analytics"))
