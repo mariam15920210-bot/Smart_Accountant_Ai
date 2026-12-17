@@ -342,33 +342,37 @@ if page == pages[0]:
     """)
 
     # Dashboard cards
-    
-# Dashboard cards
-st.markdown(f"""
-<style>
-div[data-testid="stMetric"] {{
-    background: {panel};
-    padding: 24px 20px;
-    border-radius: 20px;
-    border: 1px solid #B9A5F5;
-    box-shadow: 0 5px 18px #5941A915;
-    min-height: 130px;
-}}
 
-div[data-testid="stMetricLabel"] {{
-    color: {fg} !important;
-    font-size: 19px !important;
-    font-weight: 900 !important;
-}}
 
-div[data-testid="stMetricValue"] {{
-    color: {fg} !important;
-    font-size: 28px !important;
-    font-weight: 900 !important;
-}}
+    st.markdown(f"""
+    <style>
+    div[data-testid="stMetric"] {{
+        background: {panel};
+        padding: 24px 20px;
+        border-radius: 20px;
+        border: 1px solid #B9A5F5;
+        box-shadow: 0 5px 18px #5941A915;
+        min-height: 130px;
+        transition: 0.3s ease;
+    }}
 
-</style>
-""", unsafe_allow_html=True)
+    div[data-testid="stMetricLabel"] {{
+        color: {fg} !important;
+        font-size: 19px !important;
+        font-weight: 900 !important;
+    }}
+
+    div[data-testid="stMetricValue"] {{
+        color: {fg} !important;
+        font-size: 28px !important;
+        font-weight: 900 !important;
+    }}
+
+    div[data-testid="stMetricDelta"] {{
+        font-weight: 800 !important;
+    }}
+    </style>
+    """, unsafe_allow_html=True)
 
 
 
