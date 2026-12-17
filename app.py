@@ -285,14 +285,34 @@ with st.sidebar:
 
 # ---------- DASHBOARD ----------
 
+
+# ---------- DASHBOARD ----------
+
 if page == pages[0]:
 
-    st.title("💡 Smart Accountant AI")
+    st.markdown("""
+    <div style="
+        background: linear-gradient(120deg,#5941A9,#477BEB,#27B9C5);
+        padding: 30px;
+        border-radius: 22px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 25px #5941A933;
+    ">
+        <h1 style="color:white;font-size:32px;margin:0;">
+            💡 Smart Accountant AI
+        </h1>
+        <p style="color:white;font-size:18px;margin-top:10px;">
+            Your Business, Smarter Every Day ✨
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
     st.subheader(T(
-        "مرحباً بك في نظام الحسابات الذكي",
-        "Welcome to your smart accounting system"
+        "مرحباً بك في نظام الحسابات الذكي 👋",
+        "Welcome to your Smart Accounting System 👋"
     ))
 
+    # Financial calculations
     sales = scalar("""
     SELECT SUM(total) FROM transactions
     WHERE kind='sale'
@@ -320,43 +340,141 @@ if page == pages[0]:
     SELECT COUNT(*) FROM products
     """)
 
+    low_count = scalar("""
+    SELECT COUNT(*) FROM products
+    WHERE stock<=minimum
+    """)
+
+    # Dashboard cards
+    st.markdown("""
+    <style>
+    div[data-testid="stMetric"] {
+        background: white;
+        padding: 22px 18px;
+        border-radius: 20px;
+        border: 1px solid #E9E2FA;
+        box-shadow: 0 5px 18px #5941A915;
+        min-height: 125px;
+    }
+
+    div[data-testid="stMetricLabel"] {
+        color: #665B82 !important;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+    }
+
+    div[data-testid="stMetricValue"] {
+        color: #5941A9 !important;
+        font-size: 25px !important;
+        font-weight: 900 !important;
+    }
+
+    </style>
+    """, unsafe_allow_html=True)
+
+    st.markdown("### 📊 " + T("الملخص المالي", "Financial Overview"))
+
     c1, c2, c3 = st.columns(3)
-    c1.metric(T("إجمالي المبيعات", "Total Sales"), money(sales))
-    c2.metric(T("إجمالي المشتريات", "Purchases"), money(purchases))
-    c3.metric(T("عدد المنتجات", "Products"), int(products_count))
+
+    c1.metric(
+        "💰 " + T("إجمالي المبيعات", "Total Sales"),
+        money(sales)
+    )
+
+    c2.metric(
+        "🛒 " + T("إجمالي المشتريات", "Purchases"),
+        money(purchases)
+    )
+
+    c3.metric(
+        "📦 " + T("عدد المنتجات", "Products"),
+        int(products_count)
+    )
 
     c4, c5, c6 = st.columns(3)
-    c4.metric(T("مجمل الربح", "Gross Profit"), money(gross))
-    c5.metric(T("المصروفات", "Expenses"), money(expenses))
-    c6.metric(T("الديون المتبقية", "Outstanding Debts"), money(debts))
+
+    c4.metric(
+        "📈 " + T("مجمل الربح", "Gross Profit"),
+        money(gross)
+    )
+
+    c5.metric(
+        "💸 " + T("المصروفات", "Expenses"),
+        money(expenses)
+    )
+
+    c6.metric(
+        "🤝 " + T("الديون المتبقية", "Outstanding Debts"),
+        money(debts)
+    )
 
     st.divider()
-    st.subheader(T("حركة المبيعات", "Sales Overview"))
+
+    # Sales chart
+    st.markdown("### 📈 " + T("تحليل المبيعات", "Sales Analytics"))
 
     chart = read("""
     SELECT day, SUM(total) AS sales
     FROM transactions
     WHERE kind='sale'
-    GROUP BY day ORDER BY day
+    GROUP BY day
+    ORDER BY day
     """)
 
     if not chart.empty:
-        st.line_chart(chart.set_index("day"))
+        st.area_chart(
+            chart.set_index("day"),
+            color="#7654D6"
+        )
     else:
-        st.info(T("لا توجد مبيعات مسجلة بعد", "No sales recorded yet"))
+        st.info(
+            T("لا توجد مبيعات مسجلة حتى الآن",
+              "No sales recorded yet")
+        )
 
-    st.subheader(T("تنبيهات المخزون", "Stock Alerts"))
+    st.divider()
+
+    # Inventory alerts
+    st.markdown("### 📦 " + T("حالة المخزون", "Inventory Status"))
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.metric(
+            "⚠️ " + T("منتجات منخفضة المخزون", "Low Stock Products"),
+            int(low_count)
+        )
+
+    with col2:
+        st.metric(
+            "✅ " + T("إجمالي المنتجات", "Total Products"),
+            int(products_count)
+        )
 
     low = read("""
     SELECT name, stock, minimum
-    FROM products WHERE stock<=minimum
+    FROM products
+    WHERE stock<=minimum
     """)
 
     if not low.empty:
-        st.warning(T("منتجات تحتاج إلى إعادة طلب", "Products need restocking"))
-        st.dataframe(low, use_container_width=True, hide_index=True)
+        st.warning(
+            T("بعض المنتجات تحتاج إلى إعادة طلب",
+              "Some products need restocking")
+        )
+        st.dataframe(
+            low,
+            use_container_width=True,
+            hide_index=True
+        )
     else:
-        st.success(T("المخزون جيد", "Inventory looks good"))
+        st.success(
+            T("ممتاز! المخزون في حالة جيدة 🎉",
+              "Great! Inventory looks good 🎉")
+        )
+
+# ---------- PRODUCTS ----------
+
 
 # ---------- PRODUCTS ----------
 
