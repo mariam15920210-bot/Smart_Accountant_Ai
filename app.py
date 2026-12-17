@@ -49,6 +49,7 @@ def T(ar, en):
 
 # ---------- DESIGN ----------
 
+
 # ---------- DESIGN ----------
 
 bg = "#F5F1FF" if not DARK else "#17152B"
@@ -87,10 +88,9 @@ h1, h2, h3 {{
     font-weight: 900 !important;
 }}
 
-
 /* Dashboard Cards */
 div[data-testid="stMetric"] {{
-    background: #FFFFFF !important;
+    background: {panel} !important;
     padding: 25px 22px !important;
     border-radius: 22px !important;
     border: 1px solid #E9E1FA !important;
@@ -98,25 +98,17 @@ div[data-testid="stMetric"] {{
     min-height: 135px !important;
 }}
 
-/* Card Labels */
-div[data-testid="stMetricLabel"] {
+div[data-testid="stMetricLabel"] {{
     color: #76658F !important;
     font-size: 17px !important;
     font-weight: 800 !important;
-}
+}}
 
-/* Card Numbers */
-div[data-testid="stMetricValue"] {
+div[data-testid="stMetricValue"] {{
     color: #7654C8 !important;
     font-size: 30px !important;
     font-weight: 900 !important;
-}
-
-/* Card Icons and Text */
-div[data-testid="stMetric"] label {
-    color: #76658F !important;
-}
-
+}}
 
 /* Buttons */
 .stButton button,
@@ -191,61 +183,10 @@ hr {{
 
 
 
+
 # ---------- DATABASE ----------
 
-def connect():
-    return sqlite3.connect("smart_accountant.db")
 
-def setup():
-    with connect() as con:
-        con.execute("""
-        CREATE TABLE IF NOT EXISTS products(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            code TEXT UNIQUE,
-            buy REAL NOT NULL,
-            sell REAL NOT NULL,
-            stock INTEGER NOT NULL,
-            minimum INTEGER NOT NULL
-        )
-        """)
-
-        con.execute("""
-        CREATE TABLE IF NOT EXISTS transactions(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            kind TEXT NOT NULL,
-            party TEXT,
-            description TEXT,
-            total REAL NOT NULL,
-            paid REAL NOT NULL,
-            day TEXT NOT NULL
-        )
-        """)
-
-        con.execute("""
-        CREATE TABLE IF NOT EXISTS sale_items(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            transaction_id INTEGER,
-            product_id INTEGER,
-            quantity INTEGER,
-            price REAL,
-            cost REAL
-        )
-        """)
-
-setup()
-
-def read(sql, params=()):
-    with connect() as con:
-        return pd.read_sql_query(sql, con, params=params)
-
-def scalar(sql):
-    with connect() as con:
-        result = con.execute(sql).fetchone()
-        return result[0] or 0
-
-def money(x):
-    return f"{float(x):,.2f} EGP"
     
 
 # ---------- DATABASE ----------
@@ -376,8 +317,10 @@ if page == pages[0]:
     """)
 
     debts = scalar("""
-    SELECT SUM(total-paid) FROM transactions
-    """)
+SELECT SUM(total-paid)
+FROM transactions
+WHERE kind IN ('sale','purchase')
+""")
 
     products_count = scalar("""
     SELECT COUNT(*) FROM products
@@ -623,12 +566,12 @@ elif page == pages[4]:
             if not description.strip() or paid > amount:
                 st.error(T("راجعي البيانات", "Check the entered data"))
             else:
+                
                 with connect() as con:
                     con.execute("""
                     INSERT INTO transactions(kind,party,description,total,paid,day)
-                    VALUES('expense','',?,?,?,?,?)
-                    """.replace("?,?,?,?,?", "?,?,?,?"),
-                    (description, amount, paid, str(day)))
+                    VALUES(?,?,?,?,?,?)
+                    """, ("expense", "", description, amount, paid, str(day)))
 
                 st.success(T("تم حفظ المصروف", "Expense saved"))
                 st.rerun()
