@@ -89,14 +89,14 @@ h1, h2, h3 {{
 
 
 /* Dashboard Cards */
-div[data-testid="stMetric"] {
+div[data-testid="stMetric"] {{
     background: #FFFFFF !important;
     padding: 25px 22px !important;
     border-radius: 22px !important;
     border: 1px solid #E9E1FA !important;
     box-shadow: 0 5px 18px rgba(110, 85, 170, 0.09) !important;
     min-height: 135px !important;
-}
+}}
 
 /* Card Labels */
 div[data-testid="stMetricLabel"] {
