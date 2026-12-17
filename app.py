@@ -47,14 +47,12 @@ def T(ar, en):
 
 # ---------- DESIGN ----------
 
-# ---------- DESIGN ----------
-
 
 # ---------- DESIGN ----------
 
-bg = "#F5F1FF" if not DARK else "#17152B"
-panel = "#FFFFFF" if not DARK else "#24213D"
-fg = "#30264D" if not DARK else "#F5F1FF"
+bg = "#FCFAFF"
+panel = "#FFFFFF"
+fg = "#806F91"
 
 st.markdown(f"""
 <style>
@@ -65,7 +63,7 @@ st.markdown(f"""
     color: {fg};
 }}
 
-/* Text */
+/* General Text */
 .stApp p,
 .stApp label,
 .stApp span,
@@ -75,49 +73,49 @@ st.markdown(f"""
 
 /* Sidebar */
 section[data-testid="stSidebar"] {{
-    background: linear-gradient(180deg,#30205F,#6246A8,#477BEB);
+    background: linear-gradient(180deg, #F8EFFF, #EEF5FF, #F0FAF8);
 }}
 
 section[data-testid="stSidebar"] * {{
-    color: #FFFFFF !important;
+    color: #806F91 !important;
 }}
 
 /* Headings */
 h1, h2, h3 {{
-    color: {fg} !important;
-    font-weight: 900 !important;
+    color: #9B80B8 !important;
+    font-weight: 800 !important;
 }}
 
 /* Dashboard Cards */
 div[data-testid="stMetric"] {{
-    background: {panel} !important;
+    background: #FFFFFF !important;
     padding: 25px 22px !important;
     border-radius: 22px !important;
-    border: 1px solid #E9E1FA !important;
-    box-shadow: 0 5px 18px rgba(110, 85, 170, 0.09) !important;
+    border: 1px solid #EDE2F7 !important;
+    box-shadow: 0 5px 18px rgba(190, 170, 220, 0.12) !important;
     min-height: 135px !important;
 }}
 
 div[data-testid="stMetricLabel"] {{
-    color: #76658F !important;
+    color: #A18CB5 !important;
     font-size: 17px !important;
-    font-weight: 800 !important;
+    font-weight: 700 !important;
 }}
 
 div[data-testid="stMetricValue"] {{
-    color: #7654C8 !important;
+    color: #A58BCB !important;
     font-size: 30px !important;
-    font-weight: 900 !important;
+    font-weight: 800 !important;
 }}
 
 /* Buttons */
 .stButton button,
 .stFormSubmitButton button {{
-    background: linear-gradient(100deg,#7654D6,#477BEB) !important;
-    color: white !important;
-    border: none !important;
+    background: linear-gradient(100deg, #DCCCF5, #CDE4FA) !important;
+    color: #79668F !important;
+    border: 1px solid #E8DDF5 !important;
     border-radius: 13px !important;
-    font-weight: 800 !important;
+    font-weight: 700 !important;
     padding: 10px 18px !important;
 }}
 
@@ -126,90 +124,84 @@ div[data-testid="stMetricValue"] {{
 .stNumberInput input,
 .stDateInput input,
 .stSelectbox div[data-baseweb="select"] {{
-    background: {panel} !important;
-    color: {fg} !important;
-    border: 1px solid #BBA7EF !important;
+    background: #FFFFFF !important;
+    color: #806F91 !important;
+    border: 1px solid #E6D9F2 !important;
     border-radius: 12px !important;
 }}
 
 /* Forms */
 div[data-testid="stForm"] {{
-    background: {panel};
+    background: #FFFFFF !important;
     padding: 22px;
     border-radius: 20px;
-    border: 1px solid #BBA7EF;
+    border: 1px solid #EDE2F7 !important;
 }}
 
-/* Unified Alert Cards */
+/* Alert Cards */
 div[data-testid="stAlert"] {{
-    background: #F1EAFF !important;
-    border: 1px solid #CBB9F2 !important;
+    background: #FAF5FF !important;
+    border: 1px solid #E9DDF7 !important;
     border-radius: 18px !important;
     padding: 16px 20px !important;
-    box-shadow: 0 4px 14px rgba(110, 85, 170, 0.08) !important;
+    box-shadow: 0 4px 14px rgba(190, 170, 220, 0.10) !important;
 }}
 
 div[data-testid="stAlert"] p,
 div[data-testid="stAlert"] span {{
-    color: #493477 !important;
-    font-weight: 800 !important;
+    color: #927BAA !important;
+    font-weight: 700 !important;
 }}
 
 div[data-testid="stAlert"] svg {{
-    color: #7654C8 !important;
-    fill: #7654C8 !important;
+    color: #B49ACF !important;
+    fill: #B49ACF !important;
 }}
 
 /* Date Input */
 div[data-testid="stDateInput"] input {{
-    background: {panel} !important;
-    color: {fg} !important;
-    border: 1px solid #BBA7EF !important;
+    background: #FFFFFF !important;
+    color: #927BAA !important;
+    border: 1px solid #E6D9F2 !important;
     border-radius: 12px !important;
-    font-weight: 700 !important;
 }}
 
-/* Calendar Navigation Arrows */
-button[aria-label*="Previous month"],
-button[aria-label*="Next month"] {{
-    background: #EDE5FF !important;
-    color: #7654C8 !important;
+/* Calendar Arrows */
+div[data-testid="stDateInput"] button {{
+    background: #F7F0FF !important;
+    color: #B49ACF !important;
     border-radius: 10px !important;
-}}
-
-button[aria-label*="Previous month"] svg,
-button[aria-label*="Next month"] svg {{
-    color: #7654C8 !important;
-    fill: #7654C8 !important;
 }}
 
 /* Tables */
 div[data-testid="stDataFrame"] {{
-    background: {panel};
-    border: 1px solid #BBA7EF;
+    background: #FFFFFF !important;
+    border: 1px solid #EDE2F7 !important;
     border-radius: 15px;
     overflow: hidden;
 }}
 
 /* Download Button */
 .stDownloadButton button {{
-    background: linear-gradient(100deg,#20A6A1,#477BEB) !important;
-    color: white !important;
+    background: linear-gradient(100deg, #D7F0E8, #DCEBFA) !important;
+    color: #718F88 !important;
+    border: 1px solid #DCEDE7 !important;
     border-radius: 12px !important;
 }}
 
 /* Links */
 a {{
-    color: #7654D6 !important;
+    color: #A58BCB !important;
 }}
 
 /* Dividers */
 hr {{
-    border-color: #CFC2EE !important;
+    border-color: #EEE5F5 !important;
 }}
 
 </style>
 """, unsafe_allow_html=True)
+
 
 
 
