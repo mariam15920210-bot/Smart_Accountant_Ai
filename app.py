@@ -340,6 +340,19 @@ if page == pages[0]:
     SELECT COUNT(*) FROM products
     WHERE stock<=minimum
     """)
+        st.markdown("### 📊 " + T("الملخص المالي", "Financial Overview"))
+
+    c1, c2, c3 = st.columns(3)
+
+    c1.metric("💰 " + T("إجمالي المبيعات", "Total Sales"), money(sales))
+    c2.metric("🛒 " + T("إجمالي المشتريات", "Purchases"), money(purchases))
+    c3.metric("📦 " + T("عدد المنتجات", "Products"), int(products_count))
+
+    c4, c5, c6 = st.columns(3)
+
+    c4.metric("📈 " + T("مجمل الربح", "Gross Profit"), money(gross))
+    c5.metric("💸 " + T("المصروفات", "Expenses"), money(expenses))
+    c6.metric("🤝 " + T("الديون المتبقية", "Outstanding Debts"), money(debts))
 
     # Dashboard cards
 
